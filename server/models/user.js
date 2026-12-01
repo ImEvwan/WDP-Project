@@ -1,4 +1,5 @@
 const con = require("./db_connect");
+const bcrypt = require("bcrypt");
 
 async function createUserTable() {
     let sql = `
@@ -7,7 +8,7 @@ async function createUserTable() {
             FirstName VARCHAR(255) NOT NULL,
             LastName VARCHAR(255) NOT NULL,
             Username VARCHAR(255) NOT NULL UNIQUE,
-            Password VARCHAR(255) NOT NULL,
+            PasswordHash VARCHAR(255) NOT NULL,
             PRIMARY KEY (UserID)
         );
     `;
@@ -17,13 +18,57 @@ async function createUserTable() {
 
 createUserTable();
 
-async function getAllUsers() {
+// Check if user exists
+async function userExists(user) {
     let sql = `
-        SELECT UserID, FirstName, LastName, Username
-        FROM User;
+        SELECT * FROM User
+        WHERE Username = ?;
     `;
 
-    return await con.query(sql);
+    let cuser = await con.query(sql, [user.username]);
+    return cuser[0];
 }
 
-module.exports = { getAllUsers };
+// READ - Login
+async function login(user) {
+    let cuser = await userExists(user);
+
+    if (!cuser)
+        throw Error("Username does not exist!");
+
+    let match = await bcrypt.compare(
+        user.password, cuser.PasswordHash
+    );
+
+    if (!match)
+        throw Error("Password incorrect!");
+
+    return cuser;
+}
+
+// CREATE - Register
+async function register(user) {
+    let cuser = await userExists(user);
+
+    if (cuser)
+        throw Error("Username already in use!");
+
+    let hashedPassword = await bcrypt.hash(user.password, 10);
+
+    let sql = `
+        INSERT INTO User
+        (FirstName, LastName, Username, PasswordHash)
+        VALUES (?, ?, ?, ?);
+    `;
+
+    await con.query(sql, [
+        user.firstName,
+        user.lastName,
+        user.username,
+        hashedPassword
+    ]);
+
+    return await userExists(user);
+}
+
+module.exports = { login, register };
