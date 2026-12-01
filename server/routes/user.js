@@ -1,13 +1,32 @@
 const express = require("express");
-const User = require("../models/user");
 const router = express.Router();
+const User = require("../models/user");
 
-router.get("/getAllUsers", async (req, res) => {
+// Login
+router.post("/login", async (req, res) => {
     try {
-        const users = await User.getAllUsers();
-        res.send(users);
+        const user = await User.login(req.body);
+
+        res.send({
+            ...user,
+            PasswordHash: undefined
+        });
     } catch (err) {
-        res.status(500).send({ message: err.message });
+        res.status(401).send({ message: err.message });
+    }
+});
+
+// Register
+router.post("/register", async (req, res) => {
+    try {
+        const user = await User.register(req.body);
+
+        res.send({
+            ...user,
+            PasswordHash: undefined
+        });
+    } catch (err) {
+        res.status(401).send({ message: err.message });
     }
 });
 
