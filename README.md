@@ -41,7 +41,7 @@ Users will be able to:
 
 The ERD shows the tables and how they are connected.
 
-![Workshop Inventory ERD](images/erd.png)
+![Workshop Inventory ERD](public/images/erd.png)
 
 ## Business Rules
 
@@ -60,9 +60,9 @@ The ERD shows the tables and how they are connected.
 ## SQL
 MySQL was used for the database portion. The tables implemented so far are Category, Supplier, and Item. 
 Item references foreign keys SupplierID and CategoryID. 
-![Table Creation](images/create_tables.png)
-![Tables Shown](images/show_tables.png)
-![Describe Command](images/describe.png)
+![Table Creation](public/images/create_tables.png)
+![Tables Shown](public/images/show_tables.png)
+![Describe Command](public/images/describe.png)
 
 ## JavaScript Form Pre-Check-In
 
@@ -70,3 +70,35 @@ Item references foreign keys SupplierID and CategoryID.
 - `login.html` uses `user.js` to read the username and password, create an object, and log it to the console.
 - `inventory.html` uses `inventory.js` to read the Add Inventory Item form, create an object, and log it to the console.
 don't put passwords into this, they are still plain text :)
+
+## Backend CRUD Operations
+
+The backend uses Node.js, Express, and MySQL2. The SQL queries are located in server/models, and the HTTP routes are located in server/routes.
+
+User operations:
+
+- POST /user/register - Register a user
+- POST /user/login - Log in a user
+- PUT /user/:id - Update a user's first and last name
+- DELETE /user/:id - Delete a user
+
+Category operations:
+
+- POST /category/create - Create a category
+- GET /category/:id - Retrieve a category by ID, or use /category/all to retrieve all categories
+- PUT /category/:id - Update a category
+- DELETE /category/:id - Delete a category
+
+## Requirements
+
+- Node.js (version 18 or newer; a supported LTS version is recommended) and npm
+- MySQL Server
+- MySQL Workbench or another way to run SQL commands
+
+## Setup
+1. Clone the repository and run ```bash npm install``` to pull in the required Node packages
+2. Start your local MySQL Server and run  ```sql
+   CREATE DATABASE IF NOT EXISTS inventorydb;
+   USE inventorydb;
+   ```
+   
