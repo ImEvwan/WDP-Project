@@ -15,7 +15,7 @@ async function createCategoryTable() {
 
 createCategoryTable();
 
-// CREATE - Add a category
+// C
 async function createCategory(category) {
     let sql = `
         INSERT INTO Category (CategoryName, Description)
@@ -30,7 +30,7 @@ async function createCategory(category) {
     return await getCategoryById(result.insertId);
 }
 
-// READ - Find a category by ID
+// R
 async function getCategoryById(id) {
     let sql = `
         SELECT * FROM Category
@@ -42,4 +42,38 @@ async function getCategoryById(id) {
     return category[0];
 }
 
-module.exports = { createCategory, getCategoryById };
+// U
+async function updateCategory(id, category) {
+    let sql = `
+        UPDATE Category
+        SET CategoryName = ?, Description = ?
+        WHERE CategoryID = ?;
+    `;
+
+    return await con.query(sql, [
+        category.categoryName,
+        category.description ?? null,
+        id
+    ]);
+}
+
+// D
+async function deleteCategory(id) {
+    let sql = `
+        DELETE FROM Category
+        WHERE CategoryID = ?;
+    `;
+
+    return await con.query(sql, [id]);
+}
+
+async function getAllCategories() {
+    let sql = `
+        SELECT * FROM Category
+        ORDER BY CategoryID;
+    `;
+
+    return await con.query(sql);
+}
+
+module.exports = {createCategory, getCategoryById, getAllCategories, updateCategory, deleteCategory};

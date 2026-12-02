@@ -91,7 +91,7 @@ Category operations:
 
 ## Requirements
 
-- Node.js (version 18 or newer; a supported LTS version is recommended) and npm
+- Node.js and npm
 - MySQL Server
 - MySQL Workbench or another way to run SQL commands
 
@@ -107,3 +107,6 @@ MYSQL_DB=inventorydb
 ```
 4. Start node with ```bash npm run dev```
 5. Navigate to http://localhost:3001/
+
+## Future Work
+Technically, the project is not complete. It is functional for what the course requires, but it is currently missing most of the features outlined in the ERD and similar planning documentation. 

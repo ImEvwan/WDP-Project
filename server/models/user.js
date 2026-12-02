@@ -29,24 +29,8 @@ async function userExists(user) {
     return cuser[0];
 }
 
-// READ - Login
-async function login(user) {
-    let cuser = await userExists(user);
 
-    if (!cuser)
-        throw Error("Username does not exist!");
-
-    let match = await bcrypt.compare(
-        user.password, cuser.PasswordHash
-    );
-
-    if (!match)
-        throw Error("Password incorrect!");
-
-    return cuser;
-}
-
-// CREATE - Register
+// C
 async function register(user) {
     let cuser = await userExists(user);
 
@@ -71,4 +55,45 @@ async function register(user) {
     return await userExists(user);
 }
 
-module.exports = { login, register };
+// R
+async function login(user) {
+    let cuser = await userExists(user);
+
+    if (!cuser)
+        throw Error("Username does not exist!");
+
+    let match = await bcrypt.compare(
+        user.password, cuser.PasswordHash
+    );
+
+    if (!match)
+        throw Error("Password incorrect!");
+
+    return cuser;
+}
+
+// U
+async function updateUser(id, user) {
+    let sql = `
+        UPDATE User
+        SET FirstName = ?, LastName = ?
+        WHERE UserID = ?;
+    `;
+
+    return await con.query(sql, [
+        user.firstName,
+        user.lastName,
+        id
+    ]);
+}
+
+// D
+async function deleteUser(id) {
+    let sql = `
+        DELETE FROM User
+        WHERE UserID = ?;
+    `;
+
+    return await con.query(sql, [id]);
+}
+module.exports = { login, register, updateUser, deleteUser };

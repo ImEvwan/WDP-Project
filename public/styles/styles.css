@@ -53,13 +53,22 @@ label {
 
 input[type="text"],
 input[type="password"],
-input[type="number"] {
+input[type="number"],
+select {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
     box-sizing: border-box;
     border: 1px solid #cccccc;
     border-radius: 4px;
+    background-color: white;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+select {
+    cursor: pointer;
 }
 
 input[type="submit"],
