@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory System - Inventory</title>
 	<link rel="stylesheet" href="styles/styles.css">
-    <script defer src="inventory.js"></script>
+    <script type="module" src="inventory.js"></script>
 </head>
 
 <body>
@@ -25,7 +25,7 @@
     <main>
         <h2>Inventory</h2>
 
-        <table border="1">
+        <table>
             <thead>
                 <tr>
                     <th>Item ID</th>
@@ -50,7 +50,9 @@
 
             <p>
                 <label for="category">Category:</label><br>
-                <input type="text" id="category" name="category">
+                <select id="category" name="category">
+                    <option value="">Select a category</option>
+                </select>
             </p>
 
             <p>
@@ -64,6 +66,41 @@
             </p>
 
         </form>
+        <hr>
+
+<h2>Categories</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Category ID</th>
+            <th>Category Name</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+
+    <tbody id="categoryTable">
+    </tbody>
+</table>
+
+<h2>Add Category</h2>
+
+<form id="categoryForm">
+    <p>
+        <label for="categoryName">Category Name:</label><br>
+        <input type="text" id="categoryName" required>
+    </p>
+
+    <p>
+        <label for="categoryDescription">Description:</label><br>
+        <input type="text" id="categoryDescription">
+    </p>
+
+    <p>
+        <input type="submit" value="Add Category">
+        <input type="reset" value="Clear">
+    </p>
+</form>
     </main>
 
     <hr>

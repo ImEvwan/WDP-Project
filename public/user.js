@@ -1,14 +1,6 @@
-// Registration and login forms
+import { fetchData, setCurrentUser } from "./main.js";
 
-function User(firstName, lastName, username, password, confirmPassword) {
-    this.firstName = firstName;
-    this.lastName = lastName;
-    this.username = username;
-    this.password = password;
-    this.confirmPassword = confirmPassword;
-}
-
-function register(event) {
+async function register(event) {
     event.preventDefault();
 
     const firstName = document.getElementById("firstName").value;
@@ -17,22 +9,45 @@ function register(event) {
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    const user = new User(firstName, lastName, username, password, confirmPassword);
-    console.log(user);
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const user = {
+        firstName,
+        lastName,
+        username,
+        password
+    };
+
+    try {
+        const data = await fetchData("/user/register", user, "POST");
+        setCurrentUser(data);
+        window.location.href = "inventory.html";
+    } catch (err) {
+        alert(err.message);
+    }
 }
 
-function login(event) {
+async function login(event) {
     event.preventDefault();
 
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
     const user = {
-        username: username,
-        password: password
+        username,
+        password
     };
 
-    console.log(user);
+    try {
+        const data = await fetchData("/user/login", user, "POST");
+        setCurrentUser(data);
+        window.location.href = "inventory.html";
+    } catch (err) {
+        alert(err.message);
+    }
 }
 
 const registrationForm = document.getElementById("registrationForm");
