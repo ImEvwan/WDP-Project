@@ -109,4 +109,9 @@ MYSQL_DB=inventorydb
 5. Navigate to http://localhost:3001/
 
 ## Future Work
-Technically, the project is not complete. It is functional for what the course requires, but it is currently missing most of the features outlined in the ERD and similar planning documentation. 
+Technically, the project is not complete. It is functional for what the course requires, but it is currently missing most of the features outlined in the ERD and similar planning documentation. This includes:
+- Suppliers
+- Where the item exists in my workshop
+- Where I can buy more
+- Automatic low stock alerts would be useful for consumables
+- Projects associated with the items
