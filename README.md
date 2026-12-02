@@ -71,7 +71,7 @@ Item references foreign keys SupplierID and CategoryID.
 - `inventory.html` uses `inventory.js` to read the Add Inventory Item form, create an object, and log it to the console.
 don't put passwords into this, they are still plain text :)
 
-## Backend CRUD Operations
+## CRUD Operations
 
 The backend uses Node.js, Express, and MySQL2. The SQL queries are located in server/models, and the HTTP routes are located in server/routes.
 
@@ -97,8 +97,4 @@ Category operations:
 
 ## Setup
 1. Clone the repository and run ```bash npm install``` to pull in the required Node packages
-2. Start your local MySQL Server and run  ```sql
-   CREATE DATABASE IF NOT EXISTS inventorydb;
-   USE inventorydb;
-   ```
-   
+2. Start your local MySQL Server and run  ```sql CREATE DATABASE IF NOT EXISTS inventorydb; USE inventorydb;```
