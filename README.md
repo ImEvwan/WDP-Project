@@ -102,6 +102,8 @@ Category operations:
 ```ini
 MYSQL_HOST=localhost
 MYSQL_USERNAME=root
-MYSQL_PSWD=your_mysql_password
-MYSQL_DB=inventorydb
+MYSQL_PSWD=your_mysql_password FILL THIS IN
+MYSQL_DB=inventorydb 
 ```
+4. Start node with ```bash npm run dev```
+5. Navigate to http://localhost:3001/
