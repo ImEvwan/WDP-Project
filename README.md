@@ -98,3 +98,10 @@ Category operations:
 ## Setup
 1. Clone the repository and run ```bash npm install``` to pull in the required Node packages
 2. Start your local MySQL Server and run  ```sql CREATE DATABASE IF NOT EXISTS inventorydb; USE inventorydb;```
+3. Create a file in the root directory called '.env', fill in the following information about the database
+```ini
+MYSQL_HOST=localhost
+MYSQL_USERNAME=root
+MYSQL_PSWD=your_mysql_password
+MYSQL_DB=inventorydb
+```
